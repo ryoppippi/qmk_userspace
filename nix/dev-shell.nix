@@ -7,10 +7,10 @@
         packages = [
           pkgs.qmk
           pkgs.just
-        ]
-        ++ config.pre-commit.settings.enabledPackages;
+          config.repo-hooks.runner
+        ];
         QMK_HOME = inputs.qmk_firmware;
-        shellHook = config.pre-commit.shellHook;
+        inherit (config.repo-hooks) shellHook;
       };
     };
 }
