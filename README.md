@@ -33,7 +33,7 @@ I talked about this Claw44 and split keyboards in general (in Japanese):
 
 Everything is pinned through Nix (`flake.lock`), and CI runs the same commands as below. QMK's own objects are cached as a separate derivation, so editing a `keymap.c` only recompiles and links that keymap (about 2 s), while editing `users/ryoppippi` rebuilds QMK's objects. `nix flake check` also runs QMK's full build and checks that it produces the same hex. Each push to `main` publishes the firmware and the keymap PDFs to the `latest` release.
 
-Locally (`direnv allow` once, or `nix develop`, which also installs the git hooks):
+Locally (`direnv allow` once, or `nix develop`, which also sets up the git hooks; they are Git 2.54+ config-based hooks, which older Git skips without a warning):
 
 ```sh
 just build       # nix build -> result/*.hex for every keyboard
